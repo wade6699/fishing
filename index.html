@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>釣魚資訊｜海釣・淡水・中部・南部</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Noto Sans TC",sans-serif;background:linear-gradient(180deg,#06283d,#0a4d68);color:#fff;min-height:100vh}
+main{max-width:880px;margin:0 auto;padding:28px 18px 48px}h1{font-size:2rem;margin:.2em 0}.sub{opacity:.85;line-height:1.6}
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}.group{background:rgba(255,255,255,.12);border-radius:16px;padding:12px}
+.group b{display:block;margin-bottom:8px}button{border:0;border-radius:999px;padding:10px 18px;font-size:1rem;cursor:pointer;background:#dceef5;color:#06364d}
+button.active{background:#ffb703;color:#3a2a00;font-weight:700}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.card{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:18px;padding:18px}.card small{opacity:.8}.card strong{display:block;font-size:1.7rem;margin-top:6px}
+.spot{background:#fff;color:#123;border-radius:18px;padding:20px;margin-top:16px;line-height:1.7}.note{opacity:.75;font-size:.9rem;margin-top:18px;line-height:1.6}
+</style>
+</head>
+<body>
+<main>
+<p>🎣 FISHING INFO</p>
+<h1>釣魚資訊一眼看完</h1>
+<p class="sub">海釣／淡水、中部／南部自由切換；陣風、浪高、潮汐、水溫與建議釣點集中呈現，出門前快速判斷。</p>
+<div class="controls">
+<div class="group"><b>地區</b><button data-region="central" class="active">中部</button> <button data-region="south">南部</button></div>
+<div class="group"><b>類型</b><button data-type="sea" class="active">海釣</button> <button data-type="fresh">淡水</button></div>
+</div>
+<h2 id="title"></h2>
+<section class="grid">
+<div class="card"><small>💨 陣風</small><strong id="gust"></strong></div>
+<div class="card"><small>🌊 浪高／水況</small><strong id="wave"></strong></div>
+<div class="card"><small>🌙 潮汐／水位</small><strong id="tide"></strong></div>
+<div class="card"><small>🌡️ 水溫</small><strong id="temp"></strong></div>
+</section>
+<section class="spot"><h3 id="spot"></h3><p id="advice"></p><p id="target"></p></section>
+<p class="note">目前為 placeholder 示範資料，尚未串接即時氣象與潮汐 API；出釣前請再確認中央氣象署海象、潮汐與現場安全公告。之後可直接以完整版程式取代本頁。</p>
+</main>
+<script>
+const data={
+"central-sea":{title:"中部・海釣",gust:"18 km/h",wave:"0.8 m",tide:"滿潮 06:42",temp:"24°C",spot:"建議釣點：梧棲漁港、龍井堤防",advice:"清晨漲潮前後活性較佳，注意堤防濕滑與陣風。",target:"常見目標：黑鯛、午仔、石鱸"},
+"central-fresh":{title:"中部・淡水",gust:"12 km/h",wave:"水面平穩",tide:"水位正常",temp:"23°C",spot:"建議釣點：日月潭周邊合法水域、烏溪支流",advice:"早晚低光時段較佳，請遵守禁釣區與漁業規定。",target:"常見目標：吳郭魚、鯉魚、曲腰魚"},
+"south-sea":{title:"南部・海釣",gust:"22 km/h",wave:"1.1 m",tide:"乾潮 11:18",temp:"26°C",spot:"建議釣點：安平漁港、蚵仔寮漁港",advice:"浪高偏大時避免外堤與礁岩區，穿著救生衣。",target:"常見目標：黑鯛、紅槽、石斑"},
+"south-fresh":{title:"南部・淡水",gust:"10 km/h",wave:"水面平穩",tide:"水位略低",temp:"25°C",spot:"建議釣點：曾文水庫合法範圍、高屏溪支流",advice:"午後注意雷陣雨，水位變化時立即撤離低窪處。",target:"常見目標：吳郭魚、土虱、鯰魚"}
+};
+let region="central",type="sea";
+function render(){const d=data[region+"-"+type];for(const id of ["title","gust","wave","tide","temp","spot","advice","target"])document.getElementById(id).textContent=d[id];
+document.querySelectorAll("[data-region]").forEach(b=>b.classList.toggle("active",b.dataset.region===region));
+document.querySelectorAll("[data-type]").forEach(b=>b.classList.toggle("active",b.dataset.type===type));}
+document.querySelectorAll("[data-region]").forEach(b=>b.onclick=()=>{region=b.dataset.region;render()});
+document.querySelectorAll("[data-type]").forEach(b=>b.onclick=()=>{type=b.dataset.type;render()});
+render();
+</script>
+</body>
+</html>
